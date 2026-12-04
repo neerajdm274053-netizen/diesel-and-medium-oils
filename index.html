@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India Diesel Export Prototype (HS 271019)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14120c);--ink:light-dark(#221a08,#f6efdc);--mut:light-dark(#6b5b37,#c9bc98);--band:light-dark(#ffb71b,#3a2a06);--bandink:light-dark(#221a08,#ffe6a6);--card:light-dark(#ffffff,#1f1b11);--line:light-dark(#e8d9b3,#4a3f24);--leaf:light-dark(#2f7d32,#7fd483);--leafbg:light-dark(#e6f4e3,#1d3320);--red:light-dark(#c62828,#ff8a80);--redbg:light-dark(#fde5e2,#3a1b18);--sun:light-dark(#fff1c7,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:20px;margin-bottom:4px}
+p{margin:0 0 10px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{font-size:18px;max-width:34em}
+.small{font-size:14px;color:var(--mut)}
+.top .small{color:inherit;opacity:.8}
+.label{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:18px 20px;position:relative;box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+.label .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:10px}
+.label .brand{font-family:"Baloo 2";font-weight:800;font-size:26px;line-height:1}
+.stamp{flex:none;width:86px;height:86px;border-radius:50%;border:3px solid var(--leaf);color:var(--leaf);display:grid;place-items:center;text-align:center;font:800 13px/1.1 "Baloo 2";transform:rotate(-12deg)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.kv span{display:block;font-size:13px;color:var(--mut)}
+.kv b{font-family:"Baloo 2";font-size:21px;line-height:1.15;white-space:nowrap}
+.kv b.big{font-size:clamp(26px,4vw,34px);color:var(--leaf)}
+.kv b.bad{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+.tabs a i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#221a08;font-size:14px}
+.tabs a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.panel{display:none}.panel.on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box.sun{background:var(--sun)}.box.leaf{background:var(--leafbg)}.box.red{background:var(--redbg)}
+.ladder div{border-radius:10px;padding:10px 14px;margin-bottom:8px;background:var(--sun)}
+.ladder div:nth-child(2){margin-left:5%}.ladder div:nth-child(3){margin-left:10%;background:var(--leafbg)}.ladder div:nth-child(4){margin-left:15%;background:var(--ink);color:var(--bg)}
+.ladder b{font-family:"Baloo 2";font-size:20px;margin-right:8px}
+label.f{display:block;margin:10px 0 2px;font-weight:600}
+.row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--leaf);height:44px}
+input[type=number],select{font:16px Mukta,sans-serif;width:7.5em;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+select{width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.out{font-family:"Baloo 2";font-weight:800;white-space:nowrap}
+.huge{font-family:"Baloo 2";font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1;color:var(--leaf)}
+button{font:700 16px Mukta,sans-serif;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.on,button:hover{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:600}
+tr.win td{background:var(--leafbg);font-weight:700}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:6px 0}
+.bars s{display:block;height:22px;border-radius:6px;background:var(--band);text-decoration:none}
+.bars .w s{background:var(--leaf)}
+.bars em{font-style:normal;font-weight:700;text-align:right}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;accent-color:var(--leaf)}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.mk button{border-radius:12px;text-align:left;padding:10px 12px}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.meter s{display:block;height:100%;background:var(--leaf);text-decoration:none}
+.foot{border-top:1px solid var(--line)}
+.rw{display:grid;grid-template-columns:10em minmax(0,1fr) 6.5em;gap:10px;align-items:center}
+.rw label{font-weight:600;line-height:1.2}
+.rw input[type=number]{width:100%}
+.rw.two{grid-template-columns:10em minmax(0,1fr) 3em}
+@media(max-width:820px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rw,.rw.two{grid-template-columns:minmax(0,1fr) 6em}.rw.two{grid-template-columns:minmax(0,1fr) 3em}.rw label{grid-column:1/-1;margin-top:6px}table{font-size:13px}th,td{padding:6px 4px}.kv b{font-size:18px}.stamp{width:70px;height:70px;font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.label{transition:transform .25s}.label.pop{transform:rotate(-.6deg) scale(1.01)}}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.small b{color:var(--ink)}</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap hero">
+  <div>
+   <h1>India diesel exports: an export plan you can play with</h1>
+   <p>A working prototype of the six-step export business model for HS 271019 (diesel and other medium and heavy oils). Change any number in the steps below and the export label updates.</p>
+   <p class="small">Market data: ITC Trade Map (HS 271019, 2025). Costs, prices and route scores marked “assumption” are my own.</p>
+   <div class="btns"><button type="button" id="reset">Reset to base case</button></div>
+  </div>
+  <div class="label" id="label" aria-live="polite">
+   <div class="hd"><div><div class="small">Export plan · year 1</div><div class="brand">Diesel &amp; medium oils</div><div class="small">HS 2710.19 · sold in bulk cargoes · 1 unit = 1 tonne</div></div><div class="stamp">INDIA<br>HS<br>271019</div></div>
+   <div class="grid2">
+    <div class="kv"><span>Ship to</span><b id="lMkt"></b></div>
+    <div class="kv"><span>Edge (GRCA · price vs world)</span><b id="lEdge"></b></div>
+    <div class="kv"><span>Tonnes this year</span><b id="lT"></b></div>
+    <div class="kv"><span>Export revenue</span><b id="lRev"></b></div>
+    <div class="kv"><span>Profit (base case)</span><b class="big" id="lProf"></b></div>
+    <div class="kv"><span>Break-even</span><b id="lBe"></b></div>
+    <div class="kv"><span>Worst-case profit</span><b id="lWorst"></b></div>
+    <div class="kv"><span>Ready for the border</span><b id="lReady"></b></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+ <nav class="tabs" aria-label="Six steps">
+  <a href="#product" data-t="product"><i>1</i>Product &amp; code</a>
+  <a href="#edge" data-t="edge"><i>2</i>Prove the edge</a>
+  <a href="#markets" data-t="markets"><i>3</i>Pick the market</a>
+  <a href="#volume" data-t="volume"><i>4</i>How much</a>
+  <a href="#money" data-t="money"><i>5</i>Money &amp; risk</a>
+  <a href="#access" data-t="access"><i>6</i>Can we get in?</a>
+ </nav>
+
+ <section class="panel" id="p-product">
+  <h2>Step 1 · Find the product’s address</h2>
+  <div class="cols">
+   <div class="ladder">
+    <div><b>27</b>Mineral fuels, mineral oils and products · chapter</div>
+    <div><b>2710</b>Petroleum oils, other than crude · heading</div>
+    <div><b>2710.19</b>Medium oils and preparations (not light oils, not biodiesel) · same in every country (Trade Map, WITS)</div>
+    <div><b>Diesel</b>Gas oil, automotive diesel · each country’s own tariff line</div>
+   </div>
+   <div class="box sun"><h3>What exactly are we selling?</h3><p>Automotive diesel (gas oil) refined in India and shipped in bulk cargoes to an importer’s terminal.</p><p>World data stops at 6 digits, so “271019” also includes lubricating base oils and other medium oils. Diesel is the core of that trade.</p><p class="small">Not petrol or jet fuel: those sit under other 6-digit codes.</p></div>
+  </div>
+ </section>
+
+ <section class="panel" id="p-edge">
+  <h2>Step 2 · Do we have an edge?</h2>
+  <div class="cols">
+   <div class="box">
+    <h3>Global revealed comparative advantage (GRCA)</h3>
+    <label class="f" for="shP">India’s share of world 271019 exports (%)</label>
+    <div class="row"><input type="range" id="shP" min="0.5" max="15" step="0.01"><input type="number" id="shPn" min="0.5" max="15" step="0.01" aria-label="India’s share of world 271019 exports"></div>
+    <label class="f" for="shW">India’s share of all world exports (%)</label>
+    <div class="row"><input type="range" id="shW" min="0.5" max="5" step="0.01"><input type="number" id="shWn" min="0.5" max="5" step="0.01" aria-label="India’s share of all world exports"></div>
+    <p>GRCA = <span id="rcaSum"></span> = <span class="out" id="rca"></span> <span id="rcaBand"></span></p>
+    <p class="small">2025 Trade Map: $36.1bn of $506.9bn world 271019 exports; rank #3 behind the United States and the Netherlands.</p>
+   </div>
+   <div class="box leaf">
+    <h3>Price against the world</h3>
+    <p>Our price <span class="out" id="ppP"></span> per tonne vs world average unit value <span class="out">$706</span></p>
+    <div class="huge" id="prem"></div><p>India’s average unit value in 2025 was $676 per tonne. We compete on scale and price, not on a premium.</p>
+   </div>
+  </div>
+  <div class="box" style="margin-top:20px"><h3>Rivals (export similarity with India)</h3><p><b>Belgium</b> 46.0 · <b>Netherlands</b> 45.0 · <b>China</b> 44.8 (Finger-Kreinin index, HS 4-digit exports, 2025). The Netherlands also leads on exports of this product, so Rotterdam is both a rival and a hub.</p></div>
+ </section>
+
+ <section class="panel" id="p-markets">
+  <h2>Step 3 · Score the markets</h2>
+  <p>Scores follow written rules applied to the evidence (size, growth, price, India’s foothold and BRCA from Trade Map; route from transit time). Your weights decide the winner. Click a button to load a ready-made set of weights.</p>
+  <div class="btns" id="presets"></div>
+  <div class="cols">
+   <div class="box" id="wts"></div>
+   <div class="box"><h3 id="winTitle"></h3><div class="bars" id="bars"></div><p class="small">Weights are rescaled to add up to 100%.</p></div>
+  </div>
+  <div class="box scroll" style="margin-top:20px"><table id="ev"></table></div>
+ </section>
+
+ <section class="panel" id="p-volume">
+  <h2>Step 4 · How much can we sell?</h2>
+  <div class="cols">
+   <div class="box sun">
+    <h3>Bottom-up: what can we ship?</h3>
+    <label class="f" for="tpw">Tonnes a week</label><div class="row"><input type="range" id="tpw" min="5000" max="100000" step="2500"><input type="number" id="tpwn" min="5000" max="100000" step="2500" aria-label="Tonnes a week"></div>
+    <label class="f" for="wks">Weeks of supply</label><div class="row"><input type="range" id="wks" min="4" max="52" step="1"><input type="number" id="wksn" min="4" max="52" step="1" aria-label="Weeks of supply"></div>
+    <label class="f" for="p">Export price a tonne (US$)</label><div class="row"><input type="range" id="p" min="500" max="1100" step="2"><input type="number" id="pn" min="500" max="1100" step="2" aria-label="Export price a tonne"></div>
+    <p><span id="volSum"></span></p><div class="huge" id="rev"></div>
+   </div>
+   <div class="box leaf">
+    <h3>Top-down: is that realistic?</h3>
+    <p><span id="tdMkt"></span> imports about <b id="tdImp"></b> a year (<b id="tdMt"></b>). Share we assume we can win:</p>
+    <label class="f" for="sh">Share of imports (%)</label><div class="row"><input type="range" id="sh" min="0.5" max="30" step="0.5"><input type="number" id="shn" min="0.5" max="30" step="0.5" aria-label="Share of imports"></div>
+    <p>That caps us at <b id="tdCap"></b>. Our plan is</p><div class="huge" id="share"></div><p id="shareTxt"></p>
+    <div class="meter" aria-hidden="true"><s id="shareBar"></s></div>
+    <p class="small" style="margin-top:8px">Rule of thumb: GRCA above 3 and BRCA above 1 → 2%; GRCA above 1 and BRCA above 1 → 1%; otherwise 0.5%. Here GRCA is <b id="gv"></b> and BRCA is <b id="bv"></b> → <b id="rule"></b>.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="p-money">
+  <h2>Step 5 · Money and risk</h2>
+  <div class="cols">
+   <div class="box">
+    <h3>Cost of one tonne (US$, assumption)</h3>
+    <div id="costs"></div>
+    <div class="rw"><label for="fixed">Fixed costs a year ($ m)</label><input type="range" id="fixed" min="0" max="30" step="0.1"><input type="number" id="fixedn" min="0" max="30" step="0.1" aria-label="Fixed costs"></div>
+   </div>
+   <div class="box leaf">
+    <h3>Margin and break-even</h3>
+    <p>Price <span class="out" id="mPrice"></span> − costs <span class="out" id="mCost"></span> = margin</p>
+    <div class="huge" id="margin"></div>
+    <p>Break-even = fixed costs ÷ margin = <span class="out" id="be"></span> (<span id="bePct"></span> of the plan)</p>
+   </div>
+  </div>
+  <div class="box scroll" style="margin-top:20px"><h3>Stress test</h3><table id="stress"></table><p class="small">Price −10%, cost +8%, volume −35%, then all three together.</p></div>
+ </section>
+
+ <section class="panel" id="p-access">
+  <h2>Step 6 · Can we get in?</h2>
+  <p>Pick a market to see its tariff, non-tariff measures and trade remedies. Then tick what you have ready.</p>
+  <div class="mk" id="mkBtns"></div>
+  <div class="cols" style="margin-top:16px">
+   <div class="box" id="accBox"></div>
+   <div class="box chk"><h3>Readiness checklist</h3><div id="chk"></div><p style="margin-top:10px">Ready: <span class="out" id="readyTxt"></span></p><div class="meter"><s id="readyBar"></s></div></div>
+  </div>
+ </section>
+</div></main>
+
+<footer class="band foot"><div class="wrap small">Built for Trade Analytics. Sources: ITC Trade Map (HS 271019, 2025), WITS / UNCTAD TRAINS, WTO Trade Remedies Data Portal.</div></footer>
+
+<script>
+{
+const DEF={shP:7.12,shW:1.85,tpw:30000,wks:30,p:676,sh:15,fixed:3.7,c:[570,14,24,4,5],w:[10,50,15,15,10],acc:"UAE",chk:{}};
+let S;try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem("dsl4")||"{}"))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+const save=()=>{try{localStorage.setItem("dsl4",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const nf=n=>Math.round(n).toLocaleString("en-US");
+const mm=v=>(v<0?"−":"")+"$"+Math.abs(v).toFixed(2)+" m";
+const COSTN=["Refinery gate price","Inland freight and port","Sea freight and insurance","Inspection and documents","Finance and risk buffer"];
+const MK={UAE:{n:"UAE",imp:4.68,g:16,p:665,sh:48.6,b:13.41,days:4,ch:1,rt:"≈3 days; Hormuz exposure"},UK:{n:"United Kingdom",imp:20.02,g:10,p:751,sh:7.3,b:2.95,days:30,ch:1,rt:"18–30 days; Red Sea route"},AUS:{n:"Australia",imp:22.85,g:7,p:675,sh:7.1,b:4.09,days:18,ch:0,rt:"12–18 days"},NL:{n:"Netherlands (EU)",imp:15.66,g:-1,p:748,sh:6.1,b:22.2,days:30,ch:1,rt:"18–30 days; Red Sea route"},SG:{n:"Singapore",imp:27.33,g:-5,p:501,sh:6.2,b:3.51,days:10,ch:0,rt:"8–10 days"}};
+const band=(x,c)=>{for(let i=0;i<c.length;i++)if(x<c[i])return i+1;return 5};
+const route=m=>Math.max(1,6-band(m.days,[5.01,10.01,18.01,30.01])-m.ch);
+const score=k=>{const m=MK[k];return[band(m.imp,[5,10,18,25]),band(m.g,[0,5,9,13]),band(m.p,[600,650,700,750]),band(m.sh,[6,7,10,25]),route(m)]};
+const CRIT=["Size","Growth","Price","Foothold","Route risk"];
+const PRE={"Growth market":[10,50,15,15,10],"Revenue maximisation":[45,10,30,10,5],"Low-risk foothold":[5,10,15,40,30]};
+const ACCESS={
+UAE:{t:[5,5,5,5],rv:["Pakistan","Türkiye"],n:4,nt:["TBT authorization requirement (80% coverage)","Import monitoring and automatic licensing (56%)","State trading enterprises for imports (56%)"],rem:"Anti-dumping: none on petroleum. The UAE has 3 measures on India (ceramic sanitaryware, lead-acid batteries, ceramic tiles).",risk:"Route: ≈3 days to Jebel Ali or Fujairah; Hormuz exposure for Jebel Ali"},
+UK:{t:[1.05,0,1.05,0],rv:["United States","Netherlands"],n:null,nt:["Not covered by WITS: check UK Trade Tariff import controls"],rem:"Not checked.",risk:"Route: 18–30 days via Suez or the Cape; Red Sea risk raises freight and insurance"},
+AUS:{t:[0,0,0,0],rv:["South Korea","Singapore"],n:10,nt:["TBT traceability and product-quality requirements (54%)","Inspection requirement (45%) and importer registration (44%)","Variable charges (44%); excise-equivalent customs duty of A$0.526 a litre applies to diesel"],rem:"Anti-dumping: none on petroleum. Australia has 1 measure on India (zinc-coated steel).",risk:"Route: 12–18 days; low chokepoint risk"},
+NL:{t:[1.97,0,"intra-EU",1.97],rv:["Belgium","Kuwait"],n:14,nt:["TBT prohibition, authorization, registration, labelling, packaging and inspection requirements (95%)","Minor SPS requirements (0.01%)"],rem:"Anti-dumping: none on petroleum. The EU has 3 measures on India (ductile iron pipes, oxalic acid, graphite electrodes).",risk:"Route: 18–30 days. Rotterdam is a transit hub: India reports $10.1bn of exports there, the Netherlands reports $0.96bn of imports from India"},
+SG:{t:[0,0,0,0],rv:["Malaysia","Brazil"],n:11,nt:["TBT authorization requirement (99.7%)","Pre-shipment port routing and licensing requirements (95.6%)","Import licence fee and charges (95.6%)"],rem:"Not checked.",risk:"Route: 8–10 days"}};
+const CHK=["IEC registration and refinery supply contract","Diesel quality certificate (fuel specification)","Independent pre-shipment inspector booked","Buyer contract with letter of credit","Vessel and freight booked","Buyer’s import licence confirmed","Cargo and marine insurance","Origin and sanctions compliance check"];
+
+const bind=(id,key)=>{const a=$(id),b=$(id+"n");const set=v=>{S[key]=+v;a.value=S[key];if(b)b.value=S[key];render()};a.value=S[key];if(b)b.value=S[key];a.addEventListener("input",e=>set(e.target.value));if(b)b.addEventListener("change",e=>{let v=+e.target.value;v=Math.min(+b.max,Math.max(+b.min,v||+b.min));set(v)})};
+["shP","shW","tpw","wks","p","sh","fixed"].forEach(k=>bind(k,k));
+
+$("costs").innerHTML=COSTN.map((n,i)=>`<div class="rw"><label for="c${i}">${n}</label><input type="range" id="c${i}" min="0" max="${i?200:1500}" step="${i?1:5}"><input type="number" id="c${i}n" min="0" max="${i?200:1500}" step="${i?1:5}" aria-label="${n}"></div>`).join("");
+COSTN.forEach((n,i)=>{const a=$("c"+i),b=$("c"+i+"n");const set=v=>{S.c[i]=+v;a.value=v;b.value=v;render()};a.value=S.c[i];b.value=S.c[i];a.addEventListener("input",e=>set(e.target.value));b.addEventListener("change",e=>set(Math.min(+b.max,Math.max(0,+e.target.value||0))))});
+
+$("wts").innerHTML="<h3>Your weights</h3>"+CRIT.map((n,i)=>`<div class="rw two"><label for="w${i}">${n}</label><input type="range" id="w${i}" min="0" max="60" step="5"><b class="out"><span id="w${i}v"></span>%</b></div>`).join("");
+CRIT.forEach((n,i)=>{const a=$("w"+i);a.value=S.w[i];a.addEventListener("input",e=>{S.w[i]=+e.target.value;render()})});
+$("presets").innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-p="${k}">${k}</button>`).join("");
+$("presets").addEventListener("click",e=>{const k=e.target.dataset.p;if(!k)return;S.w=PRE[k].slice();CRIT.forEach((n,i)=>$("w"+i).value=S.w[i]);render()});
+
+$("mkBtns").innerHTML=Object.keys(MK).map(k=>`<button type="button" data-m="${k}">${MK[k].n}</button>`).join("");
+$("mkBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.acc=b.dataset.m;render()});
+$("chk").innerHTML=CHK.map((c,i)=>`<label><input type="checkbox" id="k${i}">${c}</label>`).join("");
+CHK.forEach((c,i)=>{const k=$("k"+i);k.checked=!!S.chk[i];k.addEventListener("change",()=>{S.chk[i]=k.checked;render()})});
+
+const calc=()=>{
+ const rca=S.shP/S.shW,pv=(S.p/706-1)*100,tw=S.w.reduce((a,b)=>a+b,0)||1;
+ const res=Object.keys(MK).map(k=>({k,s:score(k).reduce((a,v,i)=>a+v*S.w[i]/tw,0)})).sort((a,b)=>b.s-a.s);
+ const top=MK[res[0].k],t=S.tpw*S.wks,rev=t*S.p/1e6,cost=S.c.reduce((a,b)=>a+b,0),m=S.p-cost;
+ const sc=[["Base",t,S.p,cost],["Price −10%",t,S.p*.9,cost],["Cost +8%",t,S.p,cost*1.08],["Volume −35%",t*.65,S.p,cost],["All three",t*.65,S.p*.9,cost*1.08]].map(([n,tt,pp,cc])=>({n,t:tt,p:pp,c:cc,pr:tt*(pp-cc)/1e6-S.fixed}));
+ const mt=top.imp*1e9/top.p,cap=mt*S.sh/100,ready=Math.round(100*CHK.filter((c,i)=>S.chk[i]).length/CHK.length);
+ const rule=rca>3&&top.b>1?2:rca>1&&top.b>1?1:.5;
+ return{rca,pv,res,top,t,rev,cost,m,sc,mt,cap,ready,rule,planCap:t/cap,planMkt:t/mt};
+};
+const rcaBand=r=>r<1?"no advantage":r<2?"weak":r<4?"medium":"strong";
+
+function render(){
+ const R=calc();
+ $("rcaSum").textContent=`${S.shP.toFixed(2)}% ÷ ${S.shW.toFixed(2)}%`;$("rca").textContent=R.rca.toFixed(2);$("rcaBand").textContent="→ "+rcaBand(R.rca);
+ $("ppP").textContent="$"+S.p;$("prem").textContent=(R.pv>=0?"+":"")+R.pv.toFixed(1)+"%";
+ CRIT.forEach((n,i)=>$("w"+i+"v").textContent=S.w[i]);
+ [...$("presets").children].forEach(b=>b.classList.toggle("on",PRE[b.dataset.p].join()===S.w.join()));
+ const top=R.res[0];
+ $("winTitle").textContent=`${MK[top.k].n} wins with ${top.s.toFixed(2)} out of 5`;
+ $("bars").innerHTML=R.res.map((r,i)=>`<div class="${i?"":"w"}"><span>${r.k}</span><s style="width:${(r.s/5*100).toFixed(1)}%"></s><em>${r.s.toFixed(2)}</em></div>`).join("");
+ $("ev").innerHTML=`<tr><th>Market</th><th>Imports $ bn</th><th>Growth %/yr</th><th>Unit value $/t</th><th>India share %</th><th>BRCA</th><th>Route</th><th>Scores (size · growth · price · foothold · route)</th></tr>`+Object.keys(MK).map(k=>{const m=MK[k];return`<tr class="${k===top.k?"win":""}"><td>${m.n}</td><td>${m.imp.toFixed(1)}</td><td>${m.g>0?"+":""}${m.g.toFixed(0)}</td><td>${nf(m.p)}</td><td>${m.sh.toFixed(1)}</td><td>${m.b.toFixed(1)}</td><td>${m.rt}</td><td>${score(k).join(" · ")}</td></tr>`}).join("");
+ $("volSum").textContent=`${nf(S.tpw)} t a week × ${S.wks} weeks = ${nf(R.t)} t × $${S.p} =`;
+ $("rev").textContent="$"+R.rev.toFixed(1)+" m";
+ $("tdMkt").textContent=R.top.n;$("tdImp").textContent="$"+R.top.imp.toFixed(1)+" bn";$("tdMt").textContent=(R.mt/1e6).toFixed(1)+" Mt";
+ $("tdCap").textContent=nf(R.cap/1000)+" kt";
+ $("gv").textContent=R.rca.toFixed(2);$("bv").textContent=R.top.b.toFixed(1);$("rule").textContent=R.rule+"%"+(S.sh>R.rule?"; you assume "+S.sh+"%":"");
+ const pc=R.planCap*100;$("share").textContent=pc.toFixed(0)+"% of the cap";
+ $("shareTxt").textContent=`That is ${(R.planMkt*100).toFixed(1)}% of ${R.top.n}’s imports. `+(pc<50?"Room to grow.":pc<=100?"Ambitious but believable.":"Too big: cut the plan.");
+ $("shareBar").style.width=Math.min(100,pc)+"%";
+ $("mPrice").textContent="$"+nf(S.p);$("mCost").textContent="$"+nf(R.cost);
+ $("margin").textContent=(R.m<0?"−":"")+"$"+nf(Math.abs(R.m))+" a tonne";$("margin").style.color=R.m>0?"":"var(--red)";
+ const be=R.m>0?Math.ceil(S.fixed*1e6/R.m):Infinity;
+ $("be").textContent=isFinite(be)?nf(be)+" t":"never (margin ≤ 0)";$("bePct").textContent=isFinite(be)?Math.round(be/R.t*100)+"%":"—";
+ $("stress").innerHTML=`<tr><th></th>${R.sc.map(s=>`<th>${s.n}</th>`).join("")}</tr><tr><td>Tonnes sold</td>${R.sc.map(s=>`<td>${nf(s.t)}</td>`).join("")}</tr><tr><td>Price $/t</td>${R.sc.map(s=>`<td>${nf(s.p)}</td>`).join("")}</tr><tr><td>Cost $/t</td>${R.sc.map(s=>`<td>${nf(s.c)}</td>`).join("")}</tr><tr><td><b>Profit</b></td>${R.sc.map(s=>`<td style="color:${s.pr<0?"var(--red)":"inherit"}"><b>${mm(s.pr)}</b></td>`).join("")}</tr>`;
+ [...$("mkBtns").children].forEach(b=>b.classList.toggle("on",b.dataset.m===S.acc));
+ const a=ACCESS[S.acc],pct=x=>typeof x==="number"?x+"%":x;
+ $("accBox").innerHTML=`<h3>${MK[S.acc].n}</h3><p><b>Tariff (WITS, 2022):</b></p><div class="scroll"><table><tr><th>MFN</th><th>India</th><th>${a.rv[0]}</th><th>${a.rv[1]}</th></tr><tr>${a.t.map(x=>`<td>${pct(x)}</td>`).join("")}</tr></table></div><p style="margin-top:10px"><b>Non-tariff measures:</b> ${a.n?a.n+" import measure types (fuels sector)":"not available in WITS"}</p><ul>${a.nt.map(x=>`<li>${x}</li>`).join("")}</ul><p><b>Trade remedies:</b> ${a.rem}</p><p class="box ${S.acc==="UAE"||S.acc==="UK"||S.acc==="NL"?"red":"sun"}" style="margin:0">${a.risk}</p>`;
+ $("readyTxt").textContent=R.ready+"%";$("readyBar").style.width=R.ready+"%";
+ $("lMkt").textContent=R.top.n;$("lEdge").textContent=`${R.rca.toFixed(2)} · ${(R.pv>=0?"+":"")+R.pv.toFixed(1)}%`;
+ $("lT").textContent=nf(R.t);$("lRev").textContent="$"+R.rev.toFixed(1)+" m";
+ $("lProf").textContent=mm(R.sc[0].pr);$("lProf").classList.toggle("bad",R.sc[0].pr<0);
+ $("lBe").textContent=isFinite(be)?nf(be)+" t":"never";
+ const worst=Math.min(...R.sc.map(s=>s.pr));$("lWorst").textContent=mm(worst);$("lWorst").classList.toggle("bad",worst<0);
+ $("lReady").textContent=R.ready+"%";
+ const L=$("label");L.classList.add("pop");clearTimeout(L._t);L._t=setTimeout(()=>L.classList.remove("pop"),250);
+ save();
+}
+
+const show=()=>{let t=(location.hash||"#product").slice(1);if(!$("p-"+t))t="product";document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})};
+window.addEventListener("hashchange",show);
+
+$("reset").addEventListener("click",()=>{S=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem("dsl4")}catch(e){}
+ ["shP","shW","tpw","wks","p","sh","fixed"].forEach(k=>{$(k).value=S[k];$(k+"n").value=S[k]});
+ S.c.forEach((v,i)=>{$("c"+i).value=v;$("c"+i+"n").value=v});S.w.forEach((v,i)=>$("w"+i).value=v);CHK.forEach((c,i)=>$("k"+i).checked=false);render()});
+show();render();
+}
+</script>
+</body>
+</html>
